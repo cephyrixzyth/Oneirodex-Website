@@ -1,0 +1,188 @@
+{
+  "productRevision": "28a7d715729affbc905f97d17c355edd302ffaa0",
+  "tag": "v1.2.3",
+  "mediaBase": "docs/media/video/howto/",
+  "rounding": "nearest second",
+  "clips": [
+    {
+      "id": "tour",
+      "movie": "howto-tour.mp4",
+      "duration": 65.2,
+      "menuSeconds": 65,
+      "captionCues": 9,
+      "guide": "docs/user/getting-started.md",
+      "movieSha256": "5d4a06c6b8a467e0c77b4284f01e651d7de649f06f8ffff1e1f6cc86b8d8938b"
+    },
+    {
+      "id": "library",
+      "movie": "howto-library.mp4",
+      "duration": 74.64,
+      "menuSeconds": 75,
+      "captionCues": 11,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "bf4ace4c1f49634e0c50d8cc007c25f75b7e659db5248173d3e987aeb28fc0db"
+    },
+    {
+      "id": "game-details",
+      "movie": "howto-game-details.mp4",
+      "duration": 62.16,
+      "menuSeconds": 62,
+      "captionCues": 8,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "ad4438a999fbc66353f44198e022c2ad8828ca3788e934815766849cb22e4e01"
+    },
+    {
+      "id": "discover",
+      "movie": "howto-discover.mp4",
+      "duration": 54.76,
+      "menuSeconds": 55,
+      "captionCues": 8,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "5d2fa4ba274a2096c1ac31b79051739e13b8d57f8b30d565b0b23b373bda6240"
+    },
+    {
+      "id": "systems",
+      "movie": "howto-systems.mp4",
+      "duration": 53.6,
+      "menuSeconds": 54,
+      "captionCues": 7,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "e8b6a64dd044d660847160b98666f85b8e9818a6243b1e7203e25d64b18b6ac8"
+    },
+    {
+      "id": "play",
+      "movie": "howto-play.mp4",
+      "duration": 53.68,
+      "menuSeconds": 54,
+      "captionCues": 8,
+      "guide": "docs/user/browser-play.md",
+      "movieSha256": "8347589e41d0b9bc715754bd40c8427d9cbbe5c903941e5907e089d8c411c0c2"
+    },
+    {
+      "id": "big-picture",
+      "movie": "howto-big-picture.mp4",
+      "duration": 37.52,
+      "menuSeconds": 38,
+      "captionCues": 6,
+      "guide": "docs/user/browser-play.md",
+      "movieSha256": "2035deb0d7af023ac82ce8bf20e33ff7bffc91e27fe8eed7bf1cfd3da7a6b857"
+    },
+    {
+      "id": "chat-spaces",
+      "movie": "howto-chat-spaces.mp4",
+      "duration": 58.88,
+      "menuSeconds": 59,
+      "captionCues": 10,
+      "guide": "docs/user/social-and-voice.md",
+      "movieSha256": "e08ae9ea3d0b9a165506c8579edd65f2ad219d91914e4b7055e57cba1173b631"
+    },
+    {
+      "id": "friends",
+      "movie": "howto-friends.mp4",
+      "duration": 40.6,
+      "menuSeconds": 41,
+      "captionCues": 7,
+      "guide": "docs/user/social-and-voice.md",
+      "movieSha256": "2d1bb99fc70e55743658ff87b20fbbdbd5ad089ad98edb83f9e8246986db8584"
+    },
+    {
+      "id": "collections",
+      "movie": "howto-collections.mp4",
+      "duration": 46.24,
+      "menuSeconds": 46,
+      "captionCues": 7,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "a0fbb773a6213f47df1a5cf475e83dbe4eea5fe01e7f2445716cd224d59d91e1"
+    },
+    {
+      "id": "calendar-news",
+      "movie": "howto-calendar-news.mp4",
+      "duration": 45.88,
+      "menuSeconds": 46,
+      "captionCues": 7,
+      "guide": "docs/user/library-and-systems.md",
+      "movieSha256": "591024a500583c92f46f99d3cb32ef02e4a23b087554755bd82a6c88ff513cf2"
+    },
+    {
+      "id": "preferences",
+      "movie": "howto-preferences.mp4",
+      "duration": 60.68,
+      "menuSeconds": 61,
+      "captionCues": 9,
+      "guide": "docs/user/preferences-themes.md",
+      "movieSha256": "4a571ae164a4633953bcf7286e00b8fc7844f23334753b396a764249d46f5851"
+    },
+    {
+      "id": "command-palette",
+      "movie": "howto-command-palette.mp4",
+      "duration": 36.08,
+      "menuSeconds": 36,
+      "captionCues": 6,
+      "guide": "docs/user/getting-started.md",
+      "movieSha256": "807075f1d92d119ff74ddddfbaf5644852d87c3d760c7ebb190bd87d504a775a"
+    },
+    {
+      "id": "help-support",
+      "movie": "howto-help-support.mp4",
+      "duration": 38.8,
+      "menuSeconds": 39,
+      "captionCues": 6,
+      "guide": "docs/user/faq.md",
+      "movieSha256": "8e9e425a5c4f4b29667e122b777c5c4bc738dd5f061aefac1b10c32574db96bd"
+    },
+    {
+      "id": "admin-libraries",
+      "movie": "howto-admin-libraries.mp4",
+      "duration": 54.08,
+      "menuSeconds": 54,
+      "captionCues": 7,
+      "guide": "docs/admin/libraries-and-scans.md",
+      "movieSha256": "cbeb5ff5909833f768dd24f3a7ea352c93c515d6d934490c76ebcb33e1dc4f3e"
+    },
+    {
+      "id": "admin-discover",
+      "movie": "howto-admin-discover.mp4",
+      "duration": 50.48,
+      "menuSeconds": 50,
+      "captionCues": 7,
+      "guide": "docs/admin/discover-sections.md",
+      "movieSha256": "808a97f3501c5417fb34068ed62a21d4c425f20b4c25c3f3d473dc976c570bd0"
+    },
+    {
+      "id": "admin-ops",
+      "movie": "howto-admin-ops.mp4",
+      "duration": 55.0,
+      "menuSeconds": 55,
+      "captionCues": 8,
+      "guide": "docs/admin/ops-summary.md",
+      "movieSha256": "7a6afcba486d24f6cc8741fa6231589581f92533ccd220d38d8e2457a4a25f4e"
+    },
+    {
+      "id": "admin-users",
+      "movie": "howto-admin-users.mp4",
+      "duration": 42.52,
+      "menuSeconds": 43,
+      "captionCues": 6,
+      "guide": "docs/admin/support-inbox.md",
+      "movieSha256": "c64e939dd51a2db4f55488bd11f4680002d07fe6521dbc75d64fb78bcd857c55"
+    },
+    {
+      "id": "admin-settings",
+      "movie": "howto-admin-settings.mp4",
+      "duration": 62.64,
+      "menuSeconds": 63,
+      "captionCues": 7,
+      "guide": "docs/admin/settings-modules.md",
+      "movieSha256": "0d173a021bd4ff9a105a423fa19a20e8d997f516fc31e8aeae2d3b4a7243ec02"
+    },
+    {
+      "id": "admin-art",
+      "movie": "howto-admin-art.mp4",
+      "duration": 53.68,
+      "menuSeconds": 54,
+      "captionCues": 7,
+      "guide": "docs/admin/theme-fonts-and-images.md",
+      "movieSha256": "31f239ed265458e2f9b17e0a02e420acac5af7fd8c776e9ad7710bcfdb1b1057"
+    }
+  ]
+}

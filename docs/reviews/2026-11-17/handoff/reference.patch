@@ -1,0 +1,43 @@
+diff --git a/index.html b/index.html
+index af88e6b..2e64902 100644
+--- a/index.html
++++ b/index.html
+@@ -36,7 +36,7 @@
+           <nav class="video-grid" id="video-grid" aria-label="Select a walkthrough" aria-live="polite"></nav>
+         </aside>
+         <div class="video-stage" aria-live="polite">
+-          <div class="video-player-shell"><video class="theme-accent-media" id="walkthrough-player" controls playsinline preload="none" aria-label="Selected Oneirodex walkthrough"></video></div>
++          <div class="video-player-shell"><video class="theme-accent-media" id="walkthrough-player" crossorigin="anonymous" controls playsinline preload="none" aria-label="Selected Oneirodex walkthrough"></video></div>
+           <div class="video-current"><p class="video-kicker" id="current-video-kicker">WALKTHROUGH</p><h3 id="current-video-title">Choose a walkthrough</h3><p id="current-video-description">Choose a video from the menu to play it here.</p></div>
+         </div>
+       </div>
+diff --git a/script.js b/script.js
+index a20fc40..c56dcb3 100644
+--- a/script.js
++++ b/script.js
+@@ -211,7 +211,11 @@ videoGrid.addEventListener('click', (event) => {
+   const clip = videoData.find((item) => item.name === button.dataset.playClip)
+   if (!clip) return
+   setSelectedVideo(clip, true)
+-  renderVideos()
++  videoGrid.querySelectorAll('[data-play-clip]').forEach((choice) => {
++    const selected = choice.dataset.playClip === clip.name
++    choice.classList.toggle('is-selected', selected)
++    choice.setAttribute('aria-pressed', String(selected))
++  })
+ })
+ 
+ const navButton = document.querySelector('.nav-toggle')
+@@ -222,7 +226,11 @@ navButton.addEventListener('click', () => {
+   navButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation')
+   nav.classList.toggle('open', !open)
+ })
+-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { nav.classList.remove('open'); navButton.setAttribute('aria-expanded', 'false') }))
++nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
++  nav.classList.remove('open')
++  navButton.setAttribute('aria-expanded', 'false')
++  navButton.setAttribute('aria-label', 'Open navigation')
++}))
+ document.querySelector('#year').textContent = new Date().getFullYear()
+ const demoConfig = JSON.parse(document.querySelector('#demo-config').textContent)
+ if (demoConfig.liveDemoUrl) {

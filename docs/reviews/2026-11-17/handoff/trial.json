@@ -1,0 +1,191 @@
+{
+  "site": "oneirodex.com",
+  "revision": "d72a021a5a47f561b28a9f9640579da7d661a672",
+  "checkoutHasChanges": true,
+  "node": "v24.22.1",
+  "platform": "darwin",
+  "playwright": "1.62.1",
+  "browser": "157.0.8103.79",
+  "checks": [
+    {
+      "id": "O01",
+      "status": "PASS",
+      "observed": [
+        {
+          "clip": "tour",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "library",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "game-details",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "discover",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "systems",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "play",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "big-picture",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "chat-spaces",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "friends",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "collections",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "calendar-news",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "preferences",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "command-palette",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "help-support",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-libraries",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-discover",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-ops",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-users",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-settings",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        },
+        {
+          "clip": "admin-art",
+          "state": 2,
+          "cues": 1,
+          "source": "external fixture"
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "status": "PASS",
+      "observed": {
+        "focused": true,
+        "pressed": "true"
+      }
+    },
+    {
+      "id": "O03",
+      "status": "FAIL",
+      "observed": {
+        "tabStops": [
+          "tab-discover",
+          "tab-library",
+          "tab-systems",
+          "tab-game",
+          "tab-social",
+          "tab-big-picture",
+          "tab-admin"
+        ],
+        "labelledBy": "tab-admin"
+      }
+    },
+    {
+      "id": "O04",
+      "status": "PASS",
+      "observed": {
+        "expanded": "false",
+        "name": "Open navigation"
+      }
+    },
+    {
+      "id": "O05",
+      "status": "PASS",
+      "observed": {
+        "groups": [
+          10,
+          10,
+          9,
+          11
+        ],
+        "admin": 6,
+        "empty": "No walkthroughs match that search. Try another feature."
+      }
+    },
+    {
+      "id": "O06",
+      "status": "FAIL",
+      "observed": {
+        "useful": [],
+        "notice": "Walkthroughs are temporarily unavailable. Explore the real screen captures above or visit the project documentation."
+      }
+    }
+  ]
+}

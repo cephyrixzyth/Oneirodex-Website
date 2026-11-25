@@ -1,0 +1,32 @@
+{
+  "device": "mobile viewport 390 \u00d7 700",
+  "results": [
+    {
+      "pass": "fresh context",
+      "status": 503,
+      "elapsedSeconds": 17.59,
+      "landed": "https://demo.oneirodex.prod.page/demo",
+      "hasCatalog": false,
+      "visibleLinks": [],
+      "excerpt": "{\"status\":\"asleep\",\"message\":\"This app is asleep. A program cannot wake it. Opening it in a browser does. Pro keeps an app awake for a program too.\",\"upgradeUrl\":\"https://dashboard.blitz.cloud/settings?from=gate-wake#usage\"}"
+    },
+    {
+      "pass": "repeat visit",
+      "status": 503,
+      "elapsedSeconds": 15.253,
+      "landed": "https://demo.oneirodex.prod.page/demo",
+      "hasCatalog": false,
+      "visibleLinks": [],
+      "excerpt": "{\"status\":\"asleep\",\"message\":\"This app is asleep. A program cannot wake it. Opening it in a browser does. Pro keeps an app awake for a program too.\",\"upgradeUrl\":\"https://dashboard.blitz.cloud/settings?from=gate-wake#usage\"}"
+    }
+  ],
+  "normalChrome": {
+    "entry": "https://demo.oneirodex.blitz.cloud/demo",
+    "wakeScreen": "Oneirodex Public Demo is waking up",
+    "result": "Reached /discover with an empty accessibility tree. One reload exposed navigation. Game Catalog showed five titles.",
+    "sample": "CASCADE7",
+    "system": "Nintendo GameBoy Advance",
+    "detail": "Play in browser action available, companion offline, installation disabled.",
+    "gameLaunched": false
+  }
+}

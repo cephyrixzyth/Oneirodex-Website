@@ -1,0 +1,42 @@
+{
+  "browser": "157.0.8103.79",
+  "source": "Pinned public GitHub MP4 and local release captions",
+  "trials": [
+    {
+      "name": "tour",
+      "first": "Meet Oneirodex. A quick lap of the member app — Discover, the catalog, Systems, and the household.",
+      "time": 0.487158,
+      "after": "Shelves surface what is new, what friends are playing, store deals, and curated rows an admin arranges.",
+      "seekTime": 16.092378,
+      "duration": 65.2,
+      "cues": 9,
+      "trackCount": 1,
+      "state": 2,
+      "disabled": true
+    },
+    {
+      "name": "library",
+      "first": "Find a game in your library. Filters, segments, tile size and the actions on a tile.",
+      "time": 0.445495,
+      "after": "The segments across the top split games from soft titles, emulators and utilities.",
+      "seekTime": 13.399972,
+      "duration": 74.64,
+      "cues": 11,
+      "trackCount": 1,
+      "state": 2,
+      "disabled": true
+    },
+    {
+      "name": "admin-settings",
+      "first": "Settings, features and integrations. Server settings, module toggles, metadata providers, SSO.",
+      "time": 0.428919,
+      "after": "Features toggles whole modules: arr, AI assist, VR browse, free games, remote play.",
+      "seekTime": 17.403606,
+      "duration": 62.64,
+      "cues": 7,
+      "trackCount": 1,
+      "state": 2,
+      "disabled": true
+    }
+  ]
+}

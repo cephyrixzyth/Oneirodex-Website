@@ -37,3 +37,7 @@ python3 scripts/check_media.py /path/to/Oneirodex
 ## Analytics
 
 The public marketing site uses Cloudflare Web Analytics for aggregate page-view and visit metrics. Its site-specific beacon is in the document head; it does not use cookies or require the domain's DNS to move to Cloudflare. The analytics hostname is `oneirodex.com`.
+
+## Review and verification archive
+
+The November 2026 website review, peer research, engineering handoff, original evidence, and current browser reruns are preserved in [`docs/reviews/2026-11-17/`](docs/reviews/2026-11-17/). The reconciliation identifies completed site work and acceptance checks that still require a first-time host, physical device, or real household library.

@@ -1,0 +1,55 @@
+{
+  "clipAndQueue": {
+    "deepLink": true,
+    "backForward": true,
+    "selectionAfterClearing": "tour",
+    "shared": "http://127.0.0.1:8741/?clip=admin-settings&queue=library%2Cadmin-settings%2Cadmin-libraries#watch",
+    "retiredNotice": true,
+    "capacity": 3,
+    "persistence": true,
+    "reorder": true,
+    "remove": true,
+    "secondClip": "admin-libraries"
+  },
+  "widths": [
+    {
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "viewport": 740,
+      "document": 740
+    },
+    {
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "viewport": 1440,
+      "document": 1440
+    }
+  ],
+  "themes": [
+    "default",
+    "aurora",
+    "ember",
+    "violet",
+    "forest",
+    "ocean",
+    "rose",
+    "mono",
+    "sunset",
+    "ice"
+  ],
+  "releasePairs": {
+    "supported": 6,
+    "reverseOrSame": 10
+  },
+  "deviceCombinations": 24,
+  "scriptFreeHome": true,
+  "retry": true
+}

@@ -1,0 +1,191 @@
+{
+  "site": "oneirodex.com",
+  "revision": "4ddad4da4a7fc179c0443d855baa5d4373eade2e",
+  "checkoutHasChanges": true,
+  "node": "v26.12.1",
+  "platform": "win32",
+  "playwright": "1.62.1",
+  "browser": "151.0.7922.34",
+  "evidence": "verification/rerun/site-check-FYJd7D",
+  "checks": [
+    {
+      "id": "O01",
+      "status": "PASS",
+      "observed": [
+        {
+          "clip": "tour",
+          "state": 2,
+          "cues": 9,
+          "source": "site file"
+        },
+        {
+          "clip": "library",
+          "state": 2,
+          "cues": 11,
+          "source": "site file"
+        },
+        {
+          "clip": "game-details",
+          "state": 2,
+          "cues": 8,
+          "source": "site file"
+        },
+        {
+          "clip": "discover",
+          "state": 2,
+          "cues": 8,
+          "source": "site file"
+        },
+        {
+          "clip": "systems",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "play",
+          "state": 2,
+          "cues": 8,
+          "source": "site file"
+        },
+        {
+          "clip": "big-picture",
+          "state": 2,
+          "cues": 6,
+          "source": "site file"
+        },
+        {
+          "clip": "chat-spaces",
+          "state": 2,
+          "cues": 10,
+          "source": "site file"
+        },
+        {
+          "clip": "friends",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "collections",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "calendar-news",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "preferences",
+          "state": 2,
+          "cues": 9,
+          "source": "site file"
+        },
+        {
+          "clip": "command-palette",
+          "state": 2,
+          "cues": 6,
+          "source": "site file"
+        },
+        {
+          "clip": "help-support",
+          "state": 2,
+          "cues": 6,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-libraries",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-discover",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-ops",
+          "state": 2,
+          "cues": 8,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-users",
+          "state": 2,
+          "cues": 6,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-settings",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        },
+        {
+          "clip": "admin-art",
+          "state": 2,
+          "cues": 7,
+          "source": "site file"
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "status": "PASS",
+      "observed": {
+        "focused": true,
+        "pressed": "true"
+      }
+    },
+    {
+      "id": "O03",
+      "status": "PASS",
+      "observed": {
+        "tabStops": [
+          "tab-discover"
+        ],
+        "labelledBy": "tab-admin"
+      }
+    },
+    {
+      "id": "O04",
+      "status": "PASS",
+      "observed": {
+        "expanded": "false",
+        "name": "Open navigation"
+      }
+    },
+    {
+      "id": "O05",
+      "status": "PASS",
+      "observed": {
+        "groups": [
+          10,
+          10,
+          9,
+          11
+        ],
+        "admin": 6,
+        "empty": "No walkthroughs match these filters.\n\nClear filters"
+      }
+    },
+    {
+      "id": "O06",
+      "status": "PASS",
+      "observed": {
+        "useful": [
+          [
+            "Read the getting started guide",
+            "https://github.com/cephyrixzyth/Oneirodex/blob/28a7d715729affbc905f97d17c355edd302ffaa0/docs/user/getting-started.md"
+          ]
+        ],
+        "notice": "Walkthroughs are temporarily unavailable.\n\nRead the getting started guide\nRetry loading walkthroughs"
+      }
+    }
+  ]
+}

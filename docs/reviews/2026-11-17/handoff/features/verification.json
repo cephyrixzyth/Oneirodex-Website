@@ -1,0 +1,100 @@
+{
+  "site": "oneiro",
+  "browser": "157.0.8103.79",
+  "cases": [
+    {
+      "title": "Browse a collection · Try the sample library",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-demo-catalog.txt"
+    },
+    {
+      "title": "Explore browser play · Try the sample library",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-demo-browser.txt"
+    },
+    {
+      "title": "Explore desktop play · Try the sample library",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-demo-companion.txt"
+    },
+    {
+      "title": "Browse a collection · Docker Compose",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-compose-catalog.txt"
+    },
+    {
+      "title": "Explore browser play · Docker Compose",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-compose-browser.txt"
+    },
+    {
+      "title": "Explore desktop play · Docker Compose",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-compose-companion.txt"
+    },
+    {
+      "title": "Browse a collection · Native install",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-native-catalog.txt"
+    },
+    {
+      "title": "Explore browser play · Native install",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-native-browser.txt"
+    },
+    {
+      "title": "Explore desktop play · Native install",
+      "paper": {
+        "Letter": 1,
+        "A4": 1
+      },
+      "download": "oneiro-native-companion.txt"
+    }
+  ],
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      600
+    ],
+    [
+      740,
+      360
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "invalidValueFallback": true,
+  "scriptFreeExample": true,
+  "remoteRequests": [],
+  "pageErrors": []
+}

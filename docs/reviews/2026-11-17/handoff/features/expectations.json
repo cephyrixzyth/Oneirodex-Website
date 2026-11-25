@@ -1,0 +1,141 @@
+{
+  "site": "oneiro",
+  "cases": [
+    {
+      "params": {
+        "start": "demo",
+        "goal": "catalog"
+      },
+      "title": "Browse a collection \u00b7 Try the sample library",
+      "required": [
+        "Find one sample title",
+        "Read a title record"
+      ],
+      "documents": [
+        "/demo",
+        "docs/user/library-and-systems.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "demo",
+        "goal": "browser"
+      },
+      "title": "Explore browser play \u00b7 Try the sample library",
+      "required": [
+        "Find one sample title",
+        "Check a title\u2019s play path"
+      ],
+      "documents": [
+        "/demo",
+        "docs/user/browser-play.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "demo",
+        "goal": "companion"
+      },
+      "title": "Explore desktop play \u00b7 Try the sample library",
+      "required": [
+        "Find one sample title",
+        "Review companion setup",
+        "your own configured environment"
+      ],
+      "documents": [
+        "/demo",
+        "docs/user/desktop-companion.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "compose",
+        "goal": "catalog"
+      },
+      "title": "Browse a collection \u00b7 Docker Compose",
+      "required": [
+        "Confirm the first scan",
+        "Read a title record"
+      ],
+      "documents": [
+        "docs/runbooks/docker-compose-deploy.md",
+        "docs/user/library-and-systems.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "compose",
+        "goal": "browser"
+      },
+      "title": "Explore browser play \u00b7 Docker Compose",
+      "required": [
+        "Confirm the first scan",
+        "Check a title\u2019s play path"
+      ],
+      "documents": [
+        "docs/runbooks/docker-compose-deploy.md",
+        "docs/user/browser-play.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "compose",
+        "goal": "companion"
+      },
+      "title": "Explore desktop play \u00b7 Docker Compose",
+      "required": [
+        "Confirm the first scan",
+        "Review companion setup"
+      ],
+      "documents": [
+        "docs/runbooks/docker-compose-deploy.md",
+        "docs/user/desktop-companion.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "native",
+        "goal": "catalog"
+      },
+      "title": "Browse a collection \u00b7 Native install",
+      "required": [
+        "Confirm the first scan",
+        "Read a title record"
+      ],
+      "documents": [
+        "docs/runbooks/install-native.md",
+        "docs/user/library-and-systems.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "native",
+        "goal": "browser"
+      },
+      "title": "Explore browser play \u00b7 Native install",
+      "required": [
+        "Confirm the first scan",
+        "Check a title\u2019s play path"
+      ],
+      "documents": [
+        "docs/runbooks/install-native.md",
+        "docs/user/browser-play.md"
+      ]
+    },
+    {
+      "params": {
+        "start": "native",
+        "goal": "companion"
+      },
+      "title": "Explore desktop play \u00b7 Native install",
+      "required": [
+        "Confirm the first scan",
+        "Review companion setup"
+      ],
+      "documents": [
+        "docs/runbooks/install-native.md",
+        "docs/user/desktop-companion.md"
+      ]
+    }
+  ]
+}
