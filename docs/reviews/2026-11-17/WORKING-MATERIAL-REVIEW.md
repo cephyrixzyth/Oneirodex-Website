@@ -26,6 +26,7 @@ The separate portfolio build contains a Oneirodex case study that links to the r
 
 ## Current Oneirodex result
 
-On the published website commit `4ddad4d`, all six Oneirodex handoff browser checks passed and all nine planner routes passed at four viewport sizes, including print and JavaScript-off checks. Live HTTP readback returned 200 for both the homepage and `/plan/`. These results and the original review evidence are linked from [the reconciliation](README.md).
+The website source changes were published in `4ddad4d`. On the clean `main` head `86c8ffc` (subsequent documentation-only commits), all six Oneirodex handoff browser checks passed and all nine planner routes passed at four viewport sizes, including print and JavaScript-off checks. The current rerun records confirm the clean source head and no page errors. Live HTTP readback returned 200 for both the homepage and `/plan/`. These results and the original review evidence are linked from [the reconciliation](README.md).
 
 Still open: a first-time host's authorized library scan, a real game launch, physical-device Safari, a first-time visitor session, a fresh demo cold/warm session, and the media-duration validator (requires `ffprobe`, absent in this environment). These require human/device/service evidence; the static deploy and browser fixtures do not establish them.
+
