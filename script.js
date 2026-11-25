@@ -59,8 +59,9 @@ const featureGroups = {
 }
 const videoGrid = document.querySelector('#video-grid')
 const videoPlayer = document.querySelector('#walkthrough-player')
-const rawBase = 'https://raw.githubusercontent.com/cephyrixzyth/Oneirodex/main/docs/media/video/howto/'
-const mediaVersion = '20261004-7'
+const siteConfig = JSON.parse(document.querySelector('#demo-config').textContent)
+const rawBase = 'https://raw.githubusercontent.com/cephyrixzyth/Oneirodex/' + siteConfig.productRevision + '/docs/media/video/howto/'
+const mediaVersion = '20261118-1'
 const siteThemes = [
   { id: 'default', name: 'Default (system)', accent: '#2fd67b', swatch: '#2fd67b', background: '#0b0d10' },
   { id: 'aurora', name: 'Arcade Neon', accent: '#22d3ee', swatch: '#22d3ee', background: '#071217' },
@@ -119,22 +120,19 @@ function switchScreen(nextIndex, focusTab = false) {
   const screen = screenList[screenIndex]
   const image = document.querySelector('#screen-image')
   const panel = document.querySelector('#viewer-panel')
-  image.style.opacity = '0'
-  window.setTimeout(() => {
-    image.src = `assets/screenshots/${screen.src}?v=${mediaVersion}`
-    image.alt = screen.alt
-    document.querySelector('#screen-caption').textContent = `${screen.title} · ${screen.caption}`
-    document.querySelector('#screen-count').innerHTML = `${String(screenIndex + 1).padStart(2, '0')} <i>/</i> ${String(screenList.length).padStart(2, '0')}`
-    document.querySelectorAll('.viewer-tabs [role=tab]').forEach((tab) => {
-      const active = tab.dataset.screen === screen.key
-      tab.setAttribute('aria-selected', String(active))
-      tab.tabIndex = active ? 0 : -1
-      if (active) panel.setAttribute('aria-labelledby', tab.id)
-    })
-    image.onload = () => { image.style.opacity = '1' }
-    if (image.complete) image.style.opacity = '1'
-    if (focusTab) document.querySelector(`#tab-${screen.key === 'chat' ? 'social' : screen.key === 'big-picture' ? 'big-picture' : screen.key === 'admin-ops' ? 'admin' : screen.key}`).focus()
-  }, reduceMotion ? 0 : 130)
+  image.src = 'assets/screenshots/' + screen.src
+  image.alt = screen.alt
+  document.querySelector('#screen-caption').textContent = screen.title + ' · ' + screen.caption
+  document.querySelector('#screen-count').textContent = (screenIndex + 1) + ' / ' + screenList.length
+  for (const tab of document.querySelectorAll('.viewer-tabs [role=tab]')) {
+    const active = tab.dataset.screen === screen.key
+    tab.setAttribute('aria-selected', String(active))
+    tab.tabIndex = active ? 0 : -1
+    if (active) {
+      panel.setAttribute('aria-labelledby', tab.id)
+      if (focusTab) tab.focus()
+    }
+  }
 }
 document.querySelectorAll('.viewer-tabs [role=tab]').forEach((tab) => {
   tab.addEventListener('click', () => switchScreen(screenList.findIndex((screen) => screen.key === tab.dataset.screen)))
@@ -156,75 +154,320 @@ function renderFeatureGroup(groupName) {
     const selected = button.dataset.featureGroup === groupName
     button.setAttribute('aria-selected', String(selected))
     button.tabIndex = selected ? 0 : -1
+    if (selected) target.setAttribute('aria-labelledby',button.id)
   })
 }
 document.querySelectorAll('[data-feature-group]').forEach((button) => button.addEventListener('click', () => renderFeatureGroup(button.dataset.featureGroup)))
 document.querySelectorAll('[data-feature-group]').forEach((button) => button.addEventListener('keydown', (event) => {
-  if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
+  const horizontal = narrowFeatureList.matches
+  const forward = horizontal ? 'ArrowRight' : 'ArrowDown'
+  const back = horizontal ? 'ArrowLeft' : 'ArrowUp'
+  if (![forward, back, 'Home', 'End'].includes(event.key)) return
   event.preventDefault()
   const buttons = [...document.querySelectorAll('[data-feature-group]')]
-  const i = buttons.indexOf(button)
-  const next = (i + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
+  let next = (buttons.indexOf(button) + (event.key === forward ? 1 : -1) + buttons.length) % buttons.length
+  if (event.key === 'Home') next = 0
+  if (event.key === 'End') next = buttons.length - 1
   buttons[next].click()
   buttons[next].focus()
 }))
-function formatDuration(seconds) { return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}` }
-function setSelectedVideo(clip, autoplay = false) {
-  if (!clip) return
-  selectedVideoName = clip.name
-  videoPlayer.pause()
-  videoPlayer.poster = `${rawBase}${clip.poster}?v=${mediaVersion}`
-  videoPlayer.innerHTML = `<source src="${rawBase}${clip.file}?v=${mediaVersion}" type="video/mp4"><track kind="captions" src="${rawBase}${clip.vtt}?v=${mediaVersion}" srclang="en" label="English" default>`
-  videoPlayer.load()
-  document.querySelector('#current-video-kicker').textContent = clip.kicker === 'Admins' ? 'ADMIN TOUR' : clip.kicker === 'Members' ? 'MEMBER TOUR' : 'OVERVIEW'
-  document.querySelector('#current-video-title').textContent = clip.title
-  document.querySelector('#current-video-description').textContent = clip.blurb
-  if (autoplay) videoPlayer.play().catch(() => {})
+const narrowFeatureList = matchMedia('(max-width: 700px)')
+function updateOrientation() {
+  document.querySelector('.feature-nav').setAttribute('aria-orientation', narrowFeatureList.matches ? 'horizontal' : 'vertical')
 }
-function renderVideos() {
-  const query = document.querySelector('#video-search').value.trim().toLowerCase()
-  const visible = videoData.filter((clip) => (videoFilter === 'all' || clip.kicker === videoFilter) && `${clip.title} ${clip.blurb} ${clip.kicker}`.toLowerCase().includes(query))
-  if (visible.length && !visible.some((clip) => clip.name === selectedVideoName)) setSelectedVideo(visible[0])
-  videoGrid.innerHTML = visible.length ? visible.map((clip) => `<button class="video-choice${clip.name === selectedVideoName ? ' is-selected' : ''}" type="button" data-play-clip="${clip.name}" aria-pressed="${clip.name === selectedVideoName}"><span class="video-choice-title">${clip.title}</span><span class="video-choice-meta"><span>${clip.kicker === 'Admins' ? 'ADMIN' : clip.kicker === 'Members' ? 'MEMBER' : 'OVERVIEW'}</span><span>${formatDuration(clip.seconds)}</span></span></button>`).join('') : '<p class="empty-videos">No walkthroughs match that search. Try another feature.</p>'
+narrowFeatureList.addEventListener('change', updateOrientation)
+updateOrientation()
+const search = document.querySelector('#video-search')
+const stage = document.querySelector('.video-stage')
+const mediaNotice = document.querySelector('#media-notice')
+const guide = document.querySelector('#clip-guide')
+const status = document.querySelector('#clip-status')
+const queueButton = document.querySelector('#queue-add')
+const queueList = document.querySelector('#queue-list')
+const queueStatus = document.querySelector('#queue-status')
+const params = () => new URL(location.href).searchParams
+const guideUrl = path => 'https://github.com/cephyrixzyth/Oneirodex/blob/' + siteConfig.productRevision + '/' + path
+let queue = []
+
+function element(tag, text, className) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  if (className) node.className = className
+  return node
+}
+function action(label, callback) {
+  const button = element('button', label)
+  button.type = 'button'
+  button.addEventListener('click', callback)
+  return button
+}
+function formatDuration(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+}
+function clearSelection() {
+  selectedVideoName = null
+  videoPlayer.pause()
+  videoPlayer.removeAttribute('src')
+  videoPlayer.replaceChildren()
+  videoPlayer.load()
+  stage.hidden = true
+}
+function setSelectedVideo(clip, autoplay = false) {
+  if (selectedVideoName !== clip.name) {
+    selectedVideoName = clip.name
+    mediaNotice.hidden = true
+    videoPlayer.pause()
+    videoPlayer.poster = 'assets/posters/poster-' + clip.name + '.png'
+    videoPlayer.src = rawBase + clip.file
+    const track = document.createElement('track')
+    Object.assign(track, {kind:'captions', src:'assets/captions/' + clip.vtt, srclang:'en', label:'English', default:true})
+    videoPlayer.replaceChildren(track)
+    videoPlayer.load()
+    document.querySelector('#current-video-kicker').textContent = clip.kicker
+    document.querySelector('#current-video-title').textContent = clip.title
+    document.querySelector('#current-video-description').textContent = clip.blurb
+    guide.href = guideUrl(clip.guide)
+    const transcript = document.querySelector('#clip-transcript div')
+    transcript.replaceChildren(...clip.transcript.map(line => element('p', line)))
+  }
+  stage.hidden = false
+  if (autoplay) {
+    videoPlayer.play().catch(error => {
+      if (selectedVideoName === clip.name && error.name !== 'AbortError') showMediaNotice()
+    })
+  }
+  for (const choice of videoGrid.querySelectorAll('[data-play-clip]')) {
+    const selected = choice.dataset.playClip === selectedVideoName
+    choice.classList.toggle('is-selected', selected)
+    choice.setAttribute('aria-pressed', String(selected))
+  }
+  updateQueueButton()
+}
+function showMediaNotice() {
+  if (!selectedVideoName) return
+  mediaNotice.textContent = 'If the movie cannot play, read its transcript or open the written guide below.'
+  mediaNotice.hidden = false
+}
+videoPlayer.addEventListener('error', showMediaNotice)
+
+function setFilter(value) {
+  videoFilter = value
+  for (const button of document.querySelectorAll('[data-video-filter]')) {
+    const selected = button.dataset.videoFilter === value
+    button.classList.toggle('selected', selected)
+    button.setAttribute('aria-pressed', String(selected))
+  }
+}
+function chooseClip(key, autoplay = false) {
+  const clip = videoData.find(item => item.name === key)
+  if (!clip) return
+  if (!Array.from(videoGrid.querySelectorAll('[data-play-clip]')).some(button => button.dataset.playClip === key)) {
+    setFilter('all')
+    search.value = ''
+    renderVideos(clip)
+  }
+  setSelectedVideo(clip, autoplay)
+  const url = new URL(location.href)
+  if (url.searchParams.get('clip') !== key || url.hash !== '#watch') {
+    url.searchParams.set('clip', key)
+    url.hash = 'watch'
+    history.pushState(null, '', url)
+  }
+  status.textContent = 'Selected ' + clip.title
+}
+function renderVideos(preferred) {
+  if (!videoData.length) return
+  const query = search.value.trim().toLowerCase()
+  const visible = videoData.filter(clip => (videoFilter === 'all' || clip.kicker === videoFilter) &&
+    (clip.title + ' ' + clip.blurb + ' ' + clip.kicker).toLowerCase().includes(query))
+  videoGrid.replaceChildren()
+  if (!visible.length) {
+    clearSelection()
+    const reset = action('Clear filters', () => {
+      setFilter('all')
+      search.value = ''
+      renderVideos()
+      search.focus()
+    })
+    videoGrid.append(element('p', 'No walkthroughs match these filters.', 'empty-videos'), reset)
+  } else {
+    for (const clip of visible) {
+      const button = element('button', '', 'video-choice')
+      button.type = 'button'
+      button.dataset.playClip = clip.name
+      const meta = element('span', '', 'video-choice-meta')
+      meta.append(element('span', clip.kicker), element('span', formatDuration(clip.seconds)))
+      button.append(element('span', clip.title, 'video-choice-title'), meta)
+      videoGrid.append(button)
+    }
+    setSelectedVideo(preferred || visible.find(clip => clip.name === selectedVideoName) || visible[0])
+  }
   document.querySelector('#video-total').textContent = videoData.length
+  status.textContent = visible.length + ' walkthroughs. ' + (selectedVideoName ? 'Selected ' + document.querySelector('#current-video-title').textContent : '')
+}
+
+function restoreSelection() {
+  if (!videoData.length) return
+  const key = params().get('clip')
+  const clip = videoData.find(item => item.name === key)
+  setFilter('all')
+  search.value = ''
+  renderVideos(clip || videoData[0])
+  const missing = document.querySelector('#shared-notice')
+  missing.hidden = !key || Boolean(clip)
+  if (!missing.hidden) missing.textContent = 'This shared walkthrough is unavailable. Showing the overview.'
+}
+function validCatalog(records) {
+  if (!Array.isArray(records) || !records.length) return false
+  const keys = new Set()
+  return records.every(clip => {
+    if (!clip || !/^[a-z0-9-]+$/.test(clip.name) || keys.has(clip.name)) return false
+    keys.add(clip.name)
+    return typeof clip.title === 'string' && typeof clip.blurb === 'string' &&
+      ['Overview', 'Admins', 'Members'].includes(clip.kicker) && Number.isInteger(clip.seconds) && clip.seconds > 0 &&
+      /^[\w-]+\.mp4$/.test(clip.file) && /^[\w-]+\.vtt$/.test(clip.vtt) && /^docs\/[\w/-]+\.md$/.test(clip.guide) &&
+      Array.isArray(clip.transcript) && clip.transcript.length && clip.transcript.every(line => typeof line === 'string')
+  })
 }
 async function loadVideos() {
   try {
-    const response = await fetch(`assets/videos.json?v=${mediaVersion}`)
+    const response = await fetch('assets/videos.json?v=' + mediaVersion)
     if (!response.ok) throw new Error('Walkthrough index unavailable')
-    videoData = await response.json()
-    if (videoData.length) setSelectedVideo(videoData[0])
-    renderVideos()
+    const records = await response.json()
+    if (!validCatalog(records)) throw new Error('Incomplete walkthrough index')
+    videoData = records
+    restoreSelection()
+    document.querySelector('.tour-queue').hidden = false
+    restoreQueue()
   } catch {
-    videoGrid.innerHTML = '<p class="empty-videos">Walkthroughs are temporarily unavailable. Explore the real screen captures above or visit the project documentation.</p>'
+    clearSelection()
+    videoData = []
+    document.querySelector('.tour-queue').hidden = true
+    const fallback = element('a', 'Read the getting started guide')
+    fallback.href = guideUrl('docs/user/getting-started.md')
+    videoGrid.replaceChildren(element('p', 'Walkthroughs are temporarily unavailable.'), fallback, action('Retry loading walkthroughs', loadVideos))
+    status.textContent = 'Walkthroughs are unavailable.'
   }
 }
-document.querySelector('#video-search').addEventListener('input', renderVideos)
-document.querySelectorAll('[data-video-filter]').forEach((button) => button.addEventListener('click', () => {
-  videoFilter = button.dataset.videoFilter
-  document.querySelectorAll('[data-video-filter]').forEach((item) => item.classList.toggle('selected', item === button))
-  renderVideos()
-}))
-videoGrid.addEventListener('click', (event) => {
+search.addEventListener('input', () => renderVideos())
+for (const button of document.querySelectorAll('[data-video-filter]')) {
+  button.addEventListener('click', () => {
+    setFilter(button.dataset.videoFilter)
+    renderVideos()
+  })
+}
+videoGrid.addEventListener('click', event => {
   const button = event.target.closest('[data-play-clip]')
-  if (!button) return
-  const clip = videoData.find((item) => item.name === button.dataset.playClip)
-  if (!clip) return
-  setSelectedVideo(clip, true)
-  renderVideos()
+  if (button) chooseClip(button.dataset.playClip, true)
+})
+window.addEventListener('popstate', () => {restoreSelection(); restoreQueue()})
+
+function updateQueueButton() {
+  const added = queue.includes(selectedVideoName)
+  queueButton.textContent = added ? 'Added to tour queue' : 'Add to tour queue'
+  queueButton.disabled = added || queue.length >= 3
+}
+function restoreQueue() {
+  const keysFromUrl = params().get('queue')
+  let wanted = []
+  if (keysFromUrl !== null) {
+    wanted = keysFromUrl.split(',').filter(Boolean)
+  } else {
+    try {wanted = JSON.parse(localStorage.getItem('oneirodex-tour-queue') || '[]')} catch {}
+  }
+  if (!Array.isArray(wanted)) wanted = []
+  const unique = [...new Set(wanted.filter(value => typeof value === 'string'))]
+  const retired = unique.filter(key => !videoData.some(clip => clip.name === key))
+  queue = unique.filter(key => !retired.includes(key)).slice(0, 3)
+  queueStatus.textContent = retired.length ? 'Unavailable walkthroughs omitted: ' + retired.join(', ') : ''
+  renderQueue()
+}
+function saveQueue(focusClip) {
+  try {localStorage.setItem('oneirodex-tour-queue', JSON.stringify(queue))} catch {}
+  const url = new URL(location.href)
+  if (url.searchParams.has('queue')) {
+    url.searchParams.set('queue', queue.join(','))
+    history.replaceState(null, '', url)
+  }
+  renderQueue()
+  if (focusClip) {
+    const focusTarget = Array.from(queueList.querySelectorAll('button[data-queue-clip]')).find(button => button.dataset.queueClip === focusClip)
+    const target = focusTarget || queueButton
+    target.focus()
+  }
+}
+function renderQueue() {
+  queueList.replaceChildren()
+  let total = 0
+  queue.forEach((key, i) => {
+    const clip = videoData.find(record => record.name === key)
+    if (!clip) return
+    total += clip.seconds
+    const row = document.createElement('li')
+    const play = action('Play ' + clip.title, () => chooseClip(key, true))
+    play.dataset.queueClip = key
+    const link = element('a', 'Written guide')
+    link.href = guideUrl(clip.guide)
+    row.append(play, element('span', formatDuration(clip.seconds)), link)
+    for (const [direction, offset] of [['up', -1], ['down', 1]]) {
+      const other = i + offset
+      if (other < 0 || other >= queue.length) continue
+      const move = action('Move ' + direction, () => {
+        const displaced = queue[other]
+        queue[other] = key
+        queue[i] = displaced
+        saveQueue(key)
+      })
+      move.setAttribute('aria-label', 'Move ' + clip.title + ' ' + direction)
+      row.append(move)
+    }
+    const remove = action('Remove', () => {
+      queue.splice(i, 1)
+      saveQueue(queue[i] || queue[i - 1] || key)
+      queueStatus.textContent = 'Removed ' + clip.title
+    })
+    remove.setAttribute('aria-label', 'Remove ' + clip.title)
+    row.append(remove)
+    queueList.append(row)
+  })
+  document.querySelector('#queue-summary').textContent = queue.length ? queue.length + ' of 3 walkthroughs · ' + formatDuration(total) : 'Choose up to three walkthroughs.'
+  const share = document.querySelector('#queue-share')
+  const url = new URL(location.href)
+  url.searchParams.set('queue', queue.join(','))
+  url.hash = 'watch'
+  share.href = url
+  share.hidden = queue.length === 0
+  updateQueueButton()
+}
+queueButton.addEventListener('click', () => {
+  if (!selectedVideoName || queue.includes(selectedVideoName) || queue.length >= 3) return
+  queue.push(selectedVideoName)
+  saveQueue(selectedVideoName)
+  queueStatus.textContent = 'Added ' + document.querySelector('#current-video-title').textContent
 })
 
 const navButton = document.querySelector('.nav-toggle')
 const nav = document.querySelector('#site-nav')
-navButton.addEventListener('click', () => {
-  const open = navButton.getAttribute('aria-expanded') === 'true'
-  navButton.setAttribute('aria-expanded', String(!open))
-  navButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation')
-  nav.classList.toggle('open', !open)
+function setMenu(open) {
+  navButton.setAttribute('aria-expanded', String(open))
+  navButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
+  nav.classList.toggle('open', open)
+}
+navButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')))
+nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false) })
+matchMedia('(max-width:700px)').addEventListener('change', () => setMenu(false))
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return
+  if (themePicker.open) {
+    themePicker.open = false
+    themePicker.querySelector('summary').focus()
+  } else if (nav.classList.contains('open')) {
+    setMenu(false)
+    navButton.focus()
+  }
 })
-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { nav.classList.remove('open'); navButton.setAttribute('aria-expanded', 'false') }))
 document.querySelector('#year').textContent = new Date().getFullYear()
-const demoConfig = JSON.parse(document.querySelector('#demo-config').textContent)
+const demoConfig = siteConfig
 if (demoConfig.liveDemoUrl) {
   const demoButton = document.querySelector('#live-demo-button')
   demoButton.href = demoConfig.liveDemoUrl
@@ -238,6 +481,7 @@ if (demoConfig.liveDemoUrl) {
   document.querySelector('#nav-demo-link').rel = 'noreferrer'
 }
 if (!reduceMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-reveal')
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return
     entry.target.classList.add('is-visible')

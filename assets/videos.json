@@ -75,7 +75,7 @@
     "file": "howto-discover.mp4",
     "poster": "howto-discover.png",
     "vtt": "howto-discover.vtt",
-    "seconds": 56,
+    "seconds": 55,
     "transcript": [
       "Discover: the storefront. Shelves, zones, pin and hide, and See all.",
       "Discover is Oneirodex as a storefront for your own library.",
@@ -239,7 +239,7 @@
     "file": "howto-preferences.mp4",
     "poster": "howto-preferences.png",
     "vtt": "howto-preferences.vtt",
-    "seconds": 60,
+    "seconds": 61,
     "transcript": [
       "Themes, rooms, icons and fonts. Make it yours from the Preferences modal.",
       "Preferences lives under the account menu.",
@@ -379,7 +379,7 @@
     "file": "howto-admin-settings.mp4",
     "poster": "howto-admin-settings.png",
     "vtt": "howto-admin-settings.vtt",
-    "seconds": 69,
+    "seconds": 63,
     "transcript": [
       "Settings, features and integrations. Server settings, module toggles, metadata providers, SSO.",
       "Settings is the index: library and matching, play and emulation, presentation, extend.",

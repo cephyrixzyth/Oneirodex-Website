@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.427 --> 00:00:06.787
+Find a game in your library. Filters, segments, tile size and the actions on a tile.
+
+2
+00:00:07.392 --> 00:00:12.432
+Game Catalog lists every title Oneirodex has scanned and identified.
+
+3
+00:00:13.196 --> 00:00:18.740
+The segments across the top split games from soft titles, emulators and utilities.
+
+4
+00:00:19.494 --> 00:00:21.366
+Back to All.
+
+5
+00:00:22.126 --> 00:00:33.358
+Filters opens the full set — library, system, genre, theme, play path, and sort. Update, Missing, New and Lang are one-tap chips.
+
+6
+00:00:34.688 --> 00:00:38.048
+Type part of a name to narrow the grid as you go.
+
+7
+00:00:38.808 --> 00:00:41.256
+Clear it, and close the panel.
+
+8
+00:00:42.010 --> 00:00:52.258
+Every tile carries a Play button when browser play is available, a system chip, and a freshness badge — NEW here, UPDATE or MISSING after later scans.
+
+9
+00:00:53.021 --> 00:00:58.997
+The heart marks a favourite, and the menu holds download, collection and status actions.
+
+10
+00:00:59.761 --> 00:01:03.409
+Close the menu, then open a title to read its page.
+
+11
+00:01:04.524 --> 00:01:13.476
+That is find a game in your library. The written guide is in the docs folder, at docs/user/library-and-systems.md.

@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.428 --> 00:00:08.108
+Systems and set completion. Console families, the licensed catalog, export packs and DAT completion.
+
+2
+00:00:08.712 --> 00:00:12.528
+Systems is the same library grouped by console family.
+
+3
+00:00:13.756 --> 00:00:21.820
+Each console tile shows how many games you hold, whether they run in the browser, and a Catalog link to the licensed release list.
+
+4
+00:00:22.575 --> 00:00:30.039
+Export packs write a gamelist for ES-DE or Pegasus, so other front ends can show the same library without moving a file.
+
+5
+00:00:30.800 --> 00:00:36.896
+Completion compares your ROM sets against No-Intro and Redump DATs an admin uploads.
+
+6
+00:00:37.649 --> 00:00:42.233
+Region chips and percentages tell you exactly what is missing per system.
+
+7
+00:00:43.321 --> 00:00:52.393
+That is systems and set completion. The written guide is in the docs folder, at docs/user/library-and-systems.md.
