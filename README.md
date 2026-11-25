@@ -41,3 +41,7 @@ The public marketing site uses Cloudflare Web Analytics for aggregate page-view 
 ## Review and verification archive
 
 The November 2026 website review, peer research, engineering handoff, original evidence, and current browser reruns are preserved in [`docs/reviews/2026-11-17/`](docs/reviews/2026-11-17/). The reconciliation identifies completed site work and acceptance checks that still require a first-time host, physical device, or real household library.
+
+## Working material audit
+
+A file-level audit of the complete `Working material` folder, including the verified 2,318-entry source hash list and detailed per-file manifest, is in [`docs/reviews/2026-11-17/WORKING-MATERIAL-REVIEW.md`](docs/reviews/2026-11-17/WORKING-MATERIAL-REVIEW.md). Raw third-party page-cache bodies remain local; the curated Oneirodex register, review, handoff, checks, and results are archived in the same folder.

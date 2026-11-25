@@ -1,0 +1,14 @@
+{
+  "name": "local-site-review-oneiro",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local browser checks for the site review",
+  "scripts": {
+    "verify": "node verify.cjs",
+    "verify:feature": "node features/verify-feature.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.62.1",
+    "pdf-lib": "1.17.1"
+  }
+}

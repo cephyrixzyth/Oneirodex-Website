@@ -27,3 +27,7 @@ These require evidence that is not available from the local browser fixture or t
 - Re-run the complete media validator after installing `ffprobe`.
 
 The current deployed page is a static marketing site. Its successful HTTP response and page contents establish deployment, not completion of a product installation, a playable title, or these human acceptance checks.
+
+## Working material reviewed
+
+The Oneirodex check/build scripts in this folder were preserved from the Working material directory for traceability. Some edit site files and some research utilities fetch remote pages and write outputs. They were not run during the audit; use the published source and the browser rerun outputs as current evidence.
