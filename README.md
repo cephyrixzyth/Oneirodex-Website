@@ -28,7 +28,7 @@ GitHub Pages serves this static site; the isolated, interactive member demo runs
 
 The member demo, first-server guide and 65-second overview are linked on the homepage. The planner at `plan/` offers nine printable routes, a source-linked release comparison and a device map. The tour queue accepts three clips and persists in the current browser. Shared queue links restore the named topics.
 
-The product revision in `index.html` pins the walkthroughs to v1.2.3, commit `28a7d715729affbc905f97d17c355edd302ffaa0`. Keep guide links in the site and planner aligned with that release when advancing the pin. Captions and posters are local release copies. Displayed durations use the nearest whole second. With Git, ffprobe and Python 3 installed, verify all material against a product checkout that contains the pin.
+The product revision in `index.html` pins the walkthroughs to v1.7.5, commit `b6864f6a688942fb0c0555a4de6857131ec26063`. Keep guide links in the site and planner aligned with that release when advancing the pin. Captions and posters are local release copies. Displayed durations use the nearest whole second. With Git, ffprobe and Python 3 installed, verify all material against a product checkout that contains the pin.
 
 ```sh
 python3 scripts/check_media.py /path/to/Oneirodex
